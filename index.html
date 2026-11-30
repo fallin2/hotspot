@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotspot — Run your WiFi &amp; ISP business from one workspace</title>
+<meta name="description" content="Hotspot is the all-in-one platform for hotspot and ISP operators: provision MikroTik & Ruijie routers, sell vouchers and PPPoE plans, collect Mobile Money, and message subscribers. Start with 1 month free.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B8FF3C'/%3E%3Cpath d='M8 20a8 8 0 0 1 16 0' stroke='%23071006' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12 20a4 4 0 0 1 8 0' stroke='%23071006' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='21' r='2' fill='%23071006'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ======================= ICON SPRITE ======================= -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-router" viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 17h.01M11 17h6"/><path d="M8.5 9.5a5 5 0 0 1 7 0M5.5 6.5a9 9 0 0 1 13 0"/></symbol>
+  <symbol id="i-voucher" viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-6Z"/><path d="M13 5v2M13 11v2M13 17v2" stroke-dasharray="2 3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="i-portal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="M7 12l3-3 2.5 2.5L17 8"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-fiber" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2 19 19M19 5l-2.8 2.8M7.8 16.2 5 19"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11v3a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M14 9a4 4 0 0 1 0 6M17 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.7 5L3 17.3 6.7 21l5.8-5.8a4 4 0 0 0 5-5.7l-2.6 2.6-2.4-2.4 2-3.2Z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9L19 15ZM5 14l.7 1.6 1.6.7-1.6.7L5 18.6l-.7-1.6-1.6-.7 1.6-.7L5 14Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/><path d="M8 11h8M8 14h5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5.5v6c0 5 3.4 8.9 8 10.5 4.6-1.6 8-5.5 8-10.5v-6L12 2Z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M14.8 9a2.6 2.6 0 0 0-2.6-1.7c-1.5 0-2.6.8-2.6 2s1 1.7 2.6 2.1 2.7.9 2.7 2.2-1.2 2.1-2.7 2.1A2.8 2.8 0 0 1 9.4 15"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 8.5c-.3 2.8 3.6 6.7 6.5 6.5.9 0 1.6-.8 1.5-1.7l-2-1-1 .9c-1-.4-2.2-1.6-2.7-2.7l1-1-1-2c-.9-.2-1.8.4-1.8 1.3" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Hotspot home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 20a8 8 0 0 1 16 0" stroke="#071006" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 20a4 4 0 0 1 8 0" stroke="#071006" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="21.5" r="2" fill="#071006"/></svg>
+      </span>
+      <span class="brand-name">hotspot</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#ussd">USSD</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn btn-primary btn-sm nav-cta">Start free</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#contact" class="btn btn-ghost btn-sm hide-sm">Book a demo</a>
+      <a href="#pricing" class="btn btn-primary btn-sm">Start 1 month free</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ======================= HERO ======================= -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow reveal"><span class="pulse-dot"></span> For hotspot &amp; ISP operators in Africa and beyond</p>
+      <h1 class="reveal">Run your whole network from <span class="grad-text">one connected workspace.</span></h1>
+      <p class="lede reveal">Provision MikroTik and Ruijie routers, sell vouchers and PPPoE plans, collect Mobile Money and message subscribers — without stitching five tools together.</p>
+      <div class="hero-cta reveal">
+        <a href="#pricing" class="btn btn-primary btn-lg">Start 1 month free <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a href="#ussd" class="btn btn-ghost btn-lg">Try the USSD demo</a>
+      </div>
+      <p class="microcopy reveal">No credit card · No setup fees · Cancel anytime</p>
+      <div class="hero-proof reveal">
+        <div class="avatars" aria-hidden="true"><span>KA</span><span>AM</span><span>TO</span><span>+</span></div>
+        <p><strong>400+ operators</strong> run their networks on Hotspot</p>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <!-- Dashboard mock -->
+      <div class="dash">
+        <div class="dash-top">
+          <div class="dash-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="dash-url">app.hotspot.africa/overview</span>
+          <span class="live-pill"><span class="pulse-dot"></span> Live</span>
+        </div>
+        <div class="dash-body">
+          <div class="dash-head">
+            <div>
+              <p class="dash-kicker">Network overview</p>
+              <h3>Good morning, Kwame</h3>
+            </div>
+            <span class="chip chip-teal">All systems normal</span>
+          </div>
+
+          <div class="dash-stats">
+            <div class="stat">
+              <p class="stat-label">Connected subscribers</p>
+              <p class="stat-value"><span data-count="1248">0</span></p>
+              <p class="stat-delta up">▲ 12% vs yesterday</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">Active routers</p>
+              <p class="stat-value"><span data-count="24">0</span><span class="stat-sub">/ 24</span></p>
+              <p class="stat-delta">3 branches online</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">Revenue today</p>
+              <p class="stat-value"><small>GHS</small> <span data-count="3420">0</span></p>
+              <p class="stat-delta up">▲ 8.4% this week</p>
+            </div>
+          </div>
+
+          <div class="dash-chart">
+            <div class="dash-chart-head">
+              <span>Network activity · last 12 hours</span>
+              <span class="legend"><i class="dot-lime"></i> Traffic <i class="dot-violet"></i> Sessions</span>
+            </div>
+            <svg viewBox="0 0 600 190" class="chart" role="img" aria-label="Line chart of network activity rising over 12 hours">
+              <defs>
+                <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#B8FF3C" stop-opacity=".28"/>
+                  <stop offset="100%" stop-color="#B8FF3C" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g class="grid-lines" stroke="rgba(148,163,184,.12)" stroke-dasharray="3 5">
+                <line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="85" x2="600" y2="85"/>
+                <line x1="0" y1="130" x2="600" y2="130"/><line x1="0" y1="175" x2="600" y2="175"/>
+              </g>
+              <path class="area" d="M0,150 C40,146 65,138 95,132 S150,118 185,114 S250,96 285,92 S345,76 385,72 S445,58 485,54 S555,40 600,32 L600,190 L0,190 Z" fill="url(#areaFill)"/>
+              <path class="line line-lime" d="M0,150 C40,146 65,138 95,132 S150,118 185,114 S250,96 285,92 S345,76 385,72 S445,58 485,54 S555,40 600,32" fill="none" stroke="#B8FF3C" stroke-width="3" stroke-linecap="round"/>
+              <path class="line line-violet" d="M0,168 C50,166 80,158 110,155 S170,146 200,142 S265,134 300,128 S360,118 395,112 S460,100 495,94 S560,80 600,72" fill="none" stroke="#8B7CFF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 0"/>
+              <circle cx="600" cy="32" r="5" fill="#B8FF3C"/>
+              <circle cx="600" cy="32" r="10" fill="#B8FF3C" opacity=".25"/>
+            </svg>
+            <div class="chart-axis" aria-hidden="true"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
+          </div>
+
+          <div class="dash-branches">
+            <div class="branch"><span class="status-dot on"></span><span>North Campus</span><span class="branch-meta">142 online</span><span class="chip chip-ghost">hAP ac³</span></div>
+            <div class="branch"><span class="status-dot on"></span><span>Riverside Hotspot</span><span class="branch-meta">318 online</span><span class="chip chip-ghost">Ruijie RG-EG</span></div>
+            <div class="branch"><span class="status-dot warn"></span><span>East Legos POP</span><span class="branch-meta">CPU 91%</span><span class="chip chip-amber">Check</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating notifications -->
+      <div class="float-card float-momo">
+        <span class="float-icon momo">₵</span>
+        <div><p><strong>MTN MoMo payment received</strong></p><p class="muted-xs">GHS 10.00 · Voucher #4821-7730</p></div>
+      </div>
+      <div class="float-card float-router">
+        <span class="float-icon router"><svg class="icon"><use href="#i-router"/></svg></span>
+        <div><p><strong>Router provisioned</strong></p><p class="muted-xs">Ruijie RG-EG210G · Riverside</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offer marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>🎁 1 month free</span><i>✦</i><span>💬 Free SMS</span><i>✦</i><span>📱 Free custom USSD</span><i>✦</i><span>⚡ Instant MoMo payouts</span><i>✦</i><span>🌐 Custom domain</span><i>✦</i><span>🤖 Free AI assistant</span><i>✦</i>
+      <span>🎁 1 month free</span><i>✦</i><span>💬 Free SMS</span><i>✦</i><span>📱 Free custom USSD</span><i>✦</i><span>⚡ Instant MoMo payouts</span><i>✦</i><span>🌐 Custom domain</span><i>✦</i><span>🤖 Free AI assistant</span><i>✦</i>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ADVANTAGES ======================= -->
+<section class="section" id="advantages">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Top 6 operator advantages</p>
+      <h2>Build your ISP. Keep <span class="grad-text">every advantage.</span></h2>
+      <p class="section-sub">Everything an operator actually needs on day one — bundled, not upsold.</p>
+    </div>
+
+    <div class="adv-grid">
+      <article class="card adv reveal">
+        <div class="adv-icon lime"><svg class="icon"><use href="#i-sparkles"/></svg></div>
+        <span class="adv-tag">🎁 Trial</span>
+        <h3>1 month, 100% free</h3>
+        <p>Run your live network on the full platform for 30 days. No card, no setup fees, no feature gates — then decide.</p>
+        <a href="#pricing" class="text-link">See plans <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card adv reveal">
+        <div class="adv-icon teal"><svg class="icon"><use href="#i-message"/></svg></div>
+        <span class="adv-tag">💬 Messaging</span>
+        <h3>Free SMS + sender ID</h3>
+        <p>Voucher credentials, 80% data warnings and expiry notices go out automatically on the default gateway — at zero unit cost.</p>
+        <a href="#features" class="text-link">Explore messaging <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card adv reveal">
+        <div class="adv-icon violet"><svg class="icon"><use href="#i-phone"/></svg></div>
+        <span class="adv-tag">📱 Offline sales</span>
+        <h3>Free custom USSD</h3>
+        <p>Customers dial <code>*203*333#</code> to buy bundles, renew broadband or recover logins from any keypad — no data needed.</p>
+        <a href="#ussd" class="text-link">Try the live demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card adv reveal">
+        <div class="adv-icon amber"><svg class="icon"><use href="#i-bolt"/></svg></div>
+        <span class="adv-tag">⚡ Payouts</span>
+        <h3>Instant MoMo payouts</h3>
+        <p>Collect via MTN MoMo, Telecel Cash and AT Money. Settlements land in your wallet in real time, withdrawable 24/7.</p>
+        <a href="#features" class="text-link">See payments <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card adv reveal">
+        <div class="adv-icon lime"><svg class="icon"><use href="#i-globe"/></svg></div>
+        <span class="adv-tag">🌐 Branding</span>
+        <h3>Free custom domain</h3>
+        <p>Point <code>portal.yourisp.com</code> at your captive portal. SSL and DDoS protection included — registration stays with you.</p>
+        <a href="#white-label" class="text-link">White-label details <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card adv reveal">
+        <div class="adv-icon teal"><svg class="icon"><use href="#i-sparkles"/></svg></div>
+        <span class="adv-tag">🤖 Assistant</span>
+        <h3>AI copilot, unlimited</h3>
+        <p>Ask about customers, sessions or sales in plain language. It finds router faults, drafts voucher PDFs and sets up your storefront.</p>
+        <a href="#contact" class="text-link">Meet the assistant <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= USSD DEMO ======================= -->
+<section class="section section-alt" id="ussd">
+  <div class="container ussd-grid">
+    <div class="ussd-copy">
+      <p class="eyebrow reveal">Keep the next purchase within reach</p>
+      <h2 class="reveal">Their bundle ends.<br><span class="grad-text">Your sales don't.</span></h2>
+      <p class="lede reveal">A customer with zero mobile data still has a phone keypad. Your free custom USSD code keeps sales open 24/7 — even when SMS is delayed or data has expired.</p>
+
+      <ol class="steps reveal">
+        <li><span class="step-num">1</span><div><strong>Dial your assigned code</strong><p>Every operator gets a dedicated shortcode like <code>*203*333#</code>.</p></div></li>
+        <li><span class="step-num">2</span><div><strong>Pick a package or renewal</strong><p>Hotspot bundles, PPPoE renewals, balances and credentials.</p></div></li>
+        <li><span class="step-num">3</span><div><strong>Approve the MoMo prompt</strong><p>Payment lands instantly, with a receipt by SMS.</p></div></li>
+        <li><span class="step-num">4</span><div><strong>Connect automatically</strong><p>Voucher activates and credentials are verified on the spot.</p></div></li>
+      </ol>
+
+      <div class="reveal" style="margin-top:28px">
+        <a href="#contact" class="btn btn-primary">Get my USSD code <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="ussd-demo reveal">
+      <div class="phone">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <div class="phone-screen" id="ussd-screen">
+          <!-- Screen content rendered by app.js -->
+          <div class="ussd-idle">
+            <p class="ussd-carrier">MTN · 4G</p>
+            <div class="ussd-dialer">
+              <p class="ussd-hint">Dial your USSD code</p>
+              <p class="ussd-code">*203*333#</p>
+              <button class="btn btn-primary btn-block" id="ussd-dial">Dial <svg class="icon"><use href="#i-phone"/></svg></button>
+            </div>
+            <p class="ussd-foot">Interactive demo · works without internet</p>
+          </div>
+        </div>
+        <div class="phone-home" aria-hidden="true"></div>
+      </div>
+      <p class="demo-caption">↑ Tap through the menu — this is a working simulation</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FEATURE SUITE ======================= -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">The complete feature suite</p>
+      <h2>Everything you need to run a WiFi &amp; ISP business. <span class="grad-text">And more.</span></h2>
+      <p class="section-sub">From a single-location hotspot to nationwide fiber — one platform for hardware, billing, messaging and growth.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="card feature reveal">
+        <div class="feature-icon"><svg class="icon"><use href="#i-router"/></svg></div>
+        <h3>Router management &amp; provisioning</h3>
+        <p>Onboard MikroTik (RouterOS v6/v7) and Ruijie with one pasted terminal command. Encrypted cloud tunnels bypass CGNAT, dynamic IPs and Starlink — no static IP or port-forwarding.</p>
+        <ul class="ticks"><li>Remote hotspot pools &amp; PPPoE profiles</li><li>Live CPU, RAM and interface graphs</li><li>Remote reboot &amp; emergency rollback</li></ul>
+      </article>
+      <article class="card feature reveal">
+        <div class="feature-icon"><svg class="icon"><use href="#i-voucher"/></svg></div>
+        <h3>Voucher system &amp; thermal printing</h3>
+        <p>Generate thousands of vouchers with custom PIN and serial formats. QR camera login, A4 sheets, 58mm and 80mm thermal rolls with your logo and terms.</p>
+        <ul class="ticks"><li>Real-time inventory: active, sold, expired</li><li>Batch create, suspend or delete</li><li>Agent &amp; reseller commission tracking</li></ul>
+      </article>
+      <article class="card feature reveal">
+        <div class="feature-icon"><svg class="icon"><use href="#i-users"/></svg></div>
+        <h3>Customer CRM &amp; device binding</h3>
+        <p>One subscriber database for hotspot and PPPoE. MAC binding locks each voucher to its device to stop credential sharing, with full quota and transaction history.</p>
+        <ul class="ticks"><li>Pause, resume, disconnect, throttle</li><li>Self-service portal for customers</li><li>Login intelligence &amp; session history</li></ul>
+      </article>
+      <article class="card feature reveal">
+        <div class="feature-icon"><svg class="icon"><use href="#i-portal"/></svg></div>
+        <h3>Captive portals &amp; billing</h3>
+        <p>Mobile-first, brandable captive portals that convert. Accept MTN MoMo, Telecel Cash, AT Money, M-Pesa, Paystack, Hubtel or cash — instant activation on payment.</p>
+        <ul class="ticks"><li>Floating session timer widgets</li><li>Multi-device roaming</li><li>Sponsor banners &amp; splash ads</li></ul>
+      </article>
+      <article class="card feature reveal">
+        <div class="feature-icon"><svg class="icon"><use href="#i-package"/></svg></div>
+        <h3>Package &amp; bandwidth management</h3>
+        <p>Set download/upload limits, data caps in MB or GB, time limits from minutes to months, time-of-day policies and fair-usage throttling — priced in your currency.</p>
+      </article>
+      <article class="card feature reveal">
+        <div class="feature-icon"><svg class="icon"><use href="#i-fiber"/></svg></div>
+        <h3>PPPoE broadband &amp; FTTH</h3>
+        <p>The full fixed-wireless lifecycle: recurring monthly billing, walled-garden suspension, grace periods, USSD self-renewal and ONT optical RX telemetry.</p>
+      </article>
+      <article class="card feature reveal">
+        <div class="feature-icon"><svg class="icon"><use href="#i-megaphone"/></svg></div>
+        <h3>SMS marketing engine</h3>
+        <p>Schedule campaigns with your free sender ID. Segment by branch, plan or expiry, and watch delivery reports roll in.</p>
+      </article>
+      <article class="card feature reveal">
+        <div class="feature-icon"><svg class="icon"><use href="#i-chart"/></svg></div>
+        <h3>Financial analytics &amp; audits</h3>
+        <p>Real-time payment streams, cash vs. mobile money breakdowns, peak-hour curves, tax-ready CSV exports and multi-branch settlement ledgers.</p>
+      </article>
+      <article class="card feature reveal">
+        <div class="feature-icon"><svg class="icon"><use href="#i-tools"/></svg></div>
+        <h3>Batch ops &amp; network tools</h3>
+        <p>Live ping, traceroute and DNS lookups, latency graphs, daily cloud backups and granular staff roles with branch-scoped permissions.</p>
+      </article>
+      <article class="card feature feature-accent reveal">
+        <div class="feature-icon"><svg class="icon"><use href="#i-sparkles"/></svg></div>
+        <h3>Bespoke builds, on demand</h3>
+        <p>Your business isn't generic. Suggest a feature or integration — private FreeRADIUS clusters, ERP hooks, campus management — and our engineers build it.</p>
+        <a href="#contact" class="text-link">Request a custom build <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WHITE LABEL ======================= -->
+<section class="section section-alt" id="white-label">
+  <div class="container split">
+    <div class="split-copy reveal">
+      <p class="eyebrow">100% white-label</p>
+      <h2>Your network. Your brand. <span class="grad-text">Zero platform footprint.</span></h2>
+      <p class="lede">Hotspot runs quietly behind the scenes. Your subscribers only ever see you — your domain, your logo, your colours, your name on every voucher and SMS.</p>
+      <ul class="checklist">
+        <li><svg class="icon"><use href="#i-check"/></svg><div><strong>Custom domain &amp; SSL</strong><span>Connect <code>portal.yourisp.com</code> with automated certificates and DDoS protection.</span></div></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><div><strong>Logo &amp; brand colours</strong><span>Upload your palette and captive portal splash themes in minutes.</span></div></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><div><strong>Branded vouchers &amp; SMS</strong><span>Print with your logo and contact details; send from your approved sender ID.</span></div></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><div><strong>Total brand isolation</strong><span>No platform watermarks, no cross-promotion, ever.</span></div></li>
+      </ul>
+      <div class="cta-row">
+        <a href="#pricing" class="btn btn-primary">Start white-label free <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a href="#contact" class="btn btn-ghost">Talk to sales</a>
+      </div>
+    </div>
+
+    <div class="browser-mock reveal" aria-hidden="true">
+      <div class="browser-bar">
+        <div class="dash-dots"><i></i><i></i><i></i></div>
+        <span class="browser-url"><svg class="icon" style="width:12px;height:12px"><use href="#i-shield"/></svg> portal.yourisp.com</span>
+      </div>
+      <div class="portal">
+        <div class="portal-brand">
+          <span class="portal-logo">YI</span>
+          <div><strong>YOUR ISP BRAND</strong><span>Fast, reliable internet</span></div>
+        </div>
+        <h4>Choose your bundle</h4>
+        <div class="portal-plans">
+          <div class="plan-mini"><span>1 Hour</span><strong>GHS 2</strong></div>
+          <div class="plan-mini hot"><span>1 Day</span><strong>GHS 10</strong><em>Popular</em></div>
+          <div class="plan-mini"><span>7 Days</span><strong>GHS 45</strong></div>
+        </div>
+        <button class="portal-pay" tabindex="-1">Pay with MTN MoMo</button>
+        <p class="portal-fine">or enter voucher code · secured by Hotspot</p>
+      </div>
+      <div class="browser-badge"><svg class="icon"><use href="#i-shield"/></svg> SSL + DDoS protection included</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= COVERAGE ======================= -->
+<section class="section" id="coverage">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Pan-African reach</p>
+      <h2>Built in Ghana. <span class="grad-text">Ready anywhere.</span></h2>
+      <p class="section-sub">Available in all 54 African countries, plus the UK, USA, UAE and India. Pick your country at signup and your currency, phone format and gateways are set for you.</p>
+    </div>
+
+    <div class="country-marquee reveal" aria-hidden="true">
+      <div class="country-track">
+        <span class="country"><strong>Ghana</strong> West Africa · Primary hub</span>
+        <span class="country"><strong>Nigeria</strong> West Africa</span>
+        <span class="country"><strong>Kenya</strong> East Africa</span>
+        <span class="country"><strong>South Africa</strong> Southern Africa</span>
+        <span class="country"><strong>Egypt</strong> North Africa</span>
+        <span class="country"><strong>Ethiopia</strong> East Africa</span>
+        <span class="country"><strong>Tanzania</strong> East Africa</span>
+        <span class="country"><strong>Uganda</strong> East Africa</span>
+        <span class="country"><strong>Côte d'Ivoire</strong> West Africa</span>
+        <span class="country"><strong>Senegal</strong> West Africa</span>
+        <span class="country"><strong>Cameroon</strong> Central Africa</span>
+        <span class="country"><strong>DR Congo</strong> Central Africa</span>
+        <span class="country"><strong>Morocco</strong> North Africa</span>
+        <span class="country"><strong>United Kingdom</strong> Europe</span>
+        <span class="country"><strong>United States</strong> North America</span>
+        <span class="country"><strong>UAE</strong> Middle East</span>
+        <span class="country"><strong>India</strong> South Asia</span>
+      </div>
+    </div>
+
+    <div class="byog reveal">
+      <div class="byog-copy">
+        <span class="chip chip-lime">100% free integrations</span>
+        <h3>In another country? Bring your gateway.</h3>
+        <p>Send us your local payment or SMS aggregator's documentation and our engineers integrate it for free — usually within days. Prefer to DIY? Open REST APIs and real-time webhooks.</p>
+      </div>
+      <div class="byog-actions">
+        <a href="#contact" class="btn btn-ghost">Request a free integration <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <div class="gateway-chips">
+          <span>MTN MoMo</span><span>Telecel Cash</span><span>AT Money</span><span>M-Pesa</span><span>Paystack</span><span>Hubtel</span><span>+ your gateway</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= HOW IT WORKS ======================= -->
+<section class="section section-alt" id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">From setup to everyday</p>
+      <h2>Less busywork. <span class="grad-text">More forward.</span></h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-card reveal">
+        <span class="how-num">01</span>
+        <div class="how-icon"><svg class="icon"><use href="#i-router"/></svg></div>
+        <h3>Connect your infrastructure</h3>
+        <p>Paste one command into each router's terminal. Organize sites into branches, assign staff, and watch telemetry appear in seconds.</p>
+      </div>
+      <div class="how-card reveal">
+        <span class="how-num">02</span>
+        <div class="how-icon"><svg class="icon"><use href="#i-package"/></svg></div>
+        <h3>Shape your services</h3>
+        <p>Build hotspot packages and PPPoE profiles, design your captive portal, generate voucher batches and connect your payment gateways.</p>
+      </div>
+      <div class="how-card reveal">
+        <span class="how-num">03</span>
+        <div class="how-icon"><svg class="icon"><use href="#i-chart"/></svg></div>
+        <h3>Run with a clearer view</h3>
+        <p>Subscribers activate themselves via portal, voucher or USSD. You watch revenue, sessions and router health from one dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SOLUTIONS ======================= -->
+<section class="section" id="solutions">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Made for your kind of growth</p>
+      <h2>One platform. <span class="grad-text">Different possibilities.</span></h2>
+    </div>
+    <div class="solution-grid">
+      <article class="card solution reveal">
+        <span class="solution-index">01 / Solutions</span>
+        <h3>Hotspot operators</h3>
+        <p>Turn shared spaces into connected places. Vouchers, captive portals and MoMo payments for cafés, campuses, events and communities.</p>
+        <a href="#pricing" class="text-link">Start as an operator <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card solution reveal">
+        <span class="solution-index">02 / Solutions</span>
+        <h3>Growing ISPs</h3>
+        <p>Bring subscriptions, PPPoE profiles, recurring billing and network operations together as you add branches and subscribers.</p>
+        <a href="#pricing" class="text-link">Scale with Hotspot <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card solution reveal">
+        <span class="solution-index">03 / Solutions</span>
+        <h3>Campuses &amp; communities</h3>
+        <p>Keep multiple locations in one clear view with scoped staff roles, shared packages and per-branch reporting.</p>
+        <a href="#pricing" class="text-link">Plan a rollout <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PRICING ======================= -->
+<section class="section section-alt" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Simple, honest pricing</p>
+      <h2>Start with 1 month free. <span class="grad-text">Then pay as you grow.</span></h2>
+      <p class="section-sub">Every plan includes the full platform for 30 days. No per-voucher fees, no SMS units to buy, no gateway markup.</p>
+    </div>
+
+    <div class="billing-toggle reveal" role="group" aria-label="Billing period">
+      <button class="toggle-btn active" data-period="monthly">Monthly</button>
+      <button class="toggle-btn" data-period="annual">Annual <span class="save-tag">−20%</span></button>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="card price-card reveal">
+        <div class="price-head"><h3>Starter</h3><p>For a single hotspot site finding its feet.</p></div>
+        <div class="price"><span class="currency">GHS</span><span class="amount" data-monthly="99" data-annual="79">99</span><span class="per">/month</span></div>
+        <p class="price-note">Up to 100 subscribers · 1 branch</p>
+        <ul class="checklist compact">
+          <li><svg class="icon"><use href="#i-check"/></svg> Hotspot vouchers &amp; captive portal</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> MikroTik &amp; Ruijie provisioning</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Free SMS on default gateway</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> MoMo payments &amp; instant payouts</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Email support</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-block">Start free trial</a>
+      </article>
+
+      <article class="card price-card featured reveal">
+        <span class="featured-badge">Most popular</span>
+        <div class="price-head"><h3>Growth</h3><p>For operators adding branches and broadband.</p></div>
+        <div class="price"><span class="currency">GHS</span><span class="amount" data-monthly="249" data-annual="199">249</span><span class="per">/month</span></div>
+        <p class="price-note">Up to 1,000 subscribers · 5 branches</p>
+        <ul class="checklist compact">
+          <li><svg class="icon"><use href="#i-check"/></svg> Everything in Starter</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> PPPoE / FTTH recurring billing</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Free custom USSD shortcode</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Custom domain, logo &amp; colours</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> AI assistant, unlimited</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> WhatsApp priority support</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-block">Start free trial <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="card price-card reveal">
+        <div class="price-head"><h3>Scale</h3><p>For multi-city ISPs with custom needs.</p></div>
+        <div class="price"><span class="amount amount-word">Custom</span></div>
+        <p class="price-note">Unlimited subscribers &amp; branches</p>
+        <ul class="checklist compact">
+          <li><svg class="icon"><use href="#i-check"/></svg> Everything in Growth</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Private FreeRADIUS clusters</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Open REST APIs &amp; webhooks</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Bespoke feature builds</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> 24/7 SLA engineering</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-block">Talk to us</a>
+      </article>
+    </div>
+    <p class="pricing-foot reveal">All prices exclude VAT. Gateway transaction fees are set by your provider — Hotspot adds zero markup.</p>
+  </div>
+</section>
+
+<!-- ======================= TESTIMONIALS ======================= -->
+<section class="section" id="stories">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Operators on Hotspot</p>
+      <h2>Less friction. <span class="grad-text">More possibility.</span></h2>
+    </div>
+    <div class="quote-grid">
+      <figure class="card quote reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“We moved three branches and six hundred active vouchers over a weekend. Payouts hit my MoMo the same evening — I stopped chasing resellers for cash.”</blockquote>
+        <figcaption><span class="avatar">KA</span><div><strong>Kwame A.</strong><span>Hotspot operator · Accra</span></div></figcaption>
+      </figure>
+      <figure class="card quote reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“The USSD menu alone recovered sales we used to lose the moment a customer's data ran out. Renewals now happen while they're still offline.”</blockquote>
+        <figcaption><span class="avatar">AM</span><div><strong>Adwoa M.</strong><span>ISP owner · Kumasi</span></div></figcaption>
+      </figure>
+      <figure class="card quote reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“Provisioning a Ruijie router used to mean a site visit across town. Now it's one pasted command and I watch the telemetry from my desk.”</blockquote>
+        <figcaption><span class="avatar">TO</span><div><strong>Tunde O.</strong><span>Field engineer · Lagos</span></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= REFERRAL ======================= -->
+<section class="section">
+  <div class="container">
+    <div class="referral-band reveal">
+      <div class="referral-copy">
+        <span class="chip chip-lime">Referral bonus</span>
+        <h2>Bring an operator. Earn <span class="grad-text">10% for a whole year.</span></h2>
+        <p>Every Hotspot operator gets a personal link. When a WiFi business signs up with it, you earn 10% of every bill they pay for 12 months — paid straight into your wallet.</p>
+      </div>
+      <div class="referral-calc" aria-label="Referral earnings example">
+        <div class="calc-row"><span>Operators you refer</span><strong>5</strong></div>
+        <div class="calc-row"><span>Average monthly bill</span><strong>GHS 200</strong></div>
+        <div class="calc-row total"><span>You earn each month</span><strong>GHS 100</strong></div>
+        <div class="calc-row total"><span>Over 12 months</span><strong>GHS 1,200</strong></div>
+        <a href="#contact" class="btn btn-primary btn-block">Get my referral link</a>
+        <p class="muted-xs" style="text-align:center">Illustrative example. You earn 10% of what referred operators actually pay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section class="section section-alt" id="faq">
+  <div class="container faq-wrap">
+    <div class="section-head reveal" style="text-align:left;align-items:flex-start">
+      <p class="eyebrow">Good questions</p>
+      <h2>Everything you're wondering, <span class="grad-text">answered.</span></h2>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item" open>
+        <summary>Which routers does Hotspot support?<svg class="icon"><use href="#i-chev"/></svg></summary>
+        <div class="faq-body">MikroTik RouterOS v6 and v7, plus Ruijie gateways and APs, out of the box with one-click cloud setup scripts. Other hardware can be integrated through our REST APIs — ask us about your fleet.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need a static IP or port forwarding?<svg class="icon"><use href="#i-chev"/></svg></summary>
+        <div class="faq-body">No. Routers connect out to the cloud over encrypted tunnels, so Hotspot works behind CGNAT, dynamic IPs, mobile LTE and even Starlink.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What exactly is included in the free month?<svg class="icon"><use href="#i-chev"/></svg></summary>
+        <div class="faq-body">Everything on your chosen plan — provisioning, vouchers, PPPoE billing, SMS, USSD, MoMo payouts and custom domain — for 30 days. No credit card, no setup fees, no feature gates.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Which payment methods can my customers use?<svg class="icon"><use href="#i-chev"/></svg></summary>
+        <div class="faq-body">MTN MoMo, Telecel Cash, AT Money, Safaricom M-Pesa, cards via Paystack or Hubtel, and cash vouchers. In any other country, bring your gateway's docs and we integrate it for free.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Is SMS really free?<svg class="icon"><use href="#i-chev"/></svg></summary>
+        <div class="faq-body">Yes — on the default gateway, voucher credentials, threshold warnings and expiry notices dispatch at zero unit cost. Custom sender ID approval is free too. Prefer your own aggregator? Connect it via API.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I migrate from my current billing platform?<svg class="icon"><use href="#i-chev"/></svg></summary>
+        <div class="faq-body">Yes. We map subscribers, plans, balances and voucher inventories from your export, run a pilot branch with you, and cut over in stages with a rollback plan. Your data is always exportable.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FINAL CTA / CONTACT ======================= -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="cta-panel reveal">
+      <div class="cta-copy">
+        <p class="eyebrow">Your next chapter</p>
+        <h2>Start with 1 month free. <span class="grad-text">Keep every advantage.</span></h2>
+        <p class="lede">Free SMS, free USSD, instant payouts, custom domain and 30 days of unrestricted access. Let's build your ISP today.</p>
+        <div class="cta-perks">
+          <span><svg class="icon"><use href="#i-check"/></svg> No credit card</span>
+          <span><svg class="icon"><use href="#i-check"/></svg> Setup in minutes</span>
+          <span><svg class="icon"><use href="#i-check"/></svg> Cancel anytime</span>
+        </div>
+      </div>
+      <form class="cta-form" id="lead-form" novalidate>
+        <h3>Claim your free month</h3>
+        <label>Your name<input type="text" name="name" placeholder="Kwame Mensah" required></label>
+        <label>WhatsApp / phone<input type="tel" name="phone" placeholder="+233 24 000 0000" required></label>
+        <label>Business name<input type="text" name="business" placeholder="Riverside WiFi"></label>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Create my free account <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <p class="form-note" id="form-note">We'll send your login and USSD code on WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Hotspot home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 20a8 8 0 0 1 16 0" stroke="#071006" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 20a4 4 0 0 1 8 0" stroke="#071006" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="21.5" r="2" fill="#071006"/></svg>
+          </span>
+          <span class="brand-name">hotspot</span>
+        </a>
+        <p>The connected workspace for hotspot and ISP operators. Built in Accra, running across Africa and beyond.</p>
+        <div class="footer-social">
+          <a href="#top" aria-label="WhatsApp"><svg class="icon"><use href="#i-wa"/></svg></a>
+          <a href="#top" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+          <a href="#top" aria-label="Website"><svg class="icon"><use href="#i-globe"/></svg></a>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="Product">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#ussd">USSD demo</a>
+        <a href="#white-label">White-label</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Referral program</a>
+      </nav>
+      <nav class="footer-col" aria-label="Solutions">
+        <h4>Solutions</h4>
+        <a href="#solutions">Hotspot operators</a>
+        <a href="#solutions">Growing ISPs</a>
+        <a href="#solutions">Campuses &amp; communities</a>
+        <a href="#coverage">Coverage</a>
+      </nav>
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Resources</h4>
+        <a href="#faq">FAQ</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Developer APIs</a>
+        <a href="#contact">Book a demo</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Hotspot. All rights reserved.</p>
+      <div class="footer-legal"><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">Status</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
